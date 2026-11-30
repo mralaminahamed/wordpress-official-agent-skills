@@ -28,15 +28,17 @@ Agent Skills solve this by giving AI assistants **expert-level WordPress knowled
 | **wp-rest-api** | REST API routes/endpoints, schema, auth, and response shaping |
 | **wp-interactivity-api** | Frontend interactivity with `data-wp-*` directives and stores |
 | **wp-abilities-api** | Capability-based permissions and REST API authentication |
+| **wp-ability-development** | Design and review ability schemas, CRUD behavior, and permissions |
 | **wp-abilities-audit** | Audit a plugin's REST surface and propose Abilities API registrations |
 | **wp-abilities-verify** | Verify a plugin's Abilities API registrations against their declared annotations |
 | **wp-wpcli-and-ops** | WP-CLI commands, automation, multisite, search-replace |
 | **wp-performance** | Profiling, caching, database optimization, Server-Timing |
 | **wp-phpstan** | PHPStan static analysis for WordPress projects (config, baselines, WP-specific typing) |
-| **wp-playground** | WordPress Playground for instant local environments |
+| **wp-playground** | WordPress Playground routing, CLI runs, browser previews, and snapshots |
 | **wpds** | WordPress Design System |
 | **wp-plugin-directory-guidelines** | WordPress Plugin Directory Guidelines |
-| **blueprint** | WordPress Playground Blueprints for declarative Playground environment setup |
+| **blueprint** | WordPress Playground Blueprints for declarative environment setup |
+| **wp-env** | Local WordPress development with `@wordpress/env`: setup, configuration, WP-CLI, Xdebug, troubleshooting |
 
 ## How It Works
 
@@ -139,6 +141,13 @@ This copies skills into:
 - `.claude/skills/` for Claude Code (project-level)
 - `.cursor/skills/` for Cursor (project-level)
 
+Antigravity is opt-in for project-level installs. To also copy skills into `.agents/skills/`, include `antigravity` when building and installing:
+
+```bash
+node shared/scripts/skillpack-build.mjs --clean --targets=codex,vscode,claude,cursor,antigravity
+node shared/scripts/skillpack-install.mjs --dest=../your-wp-project --targets=codex,vscode,claude,cursor,antigravity
+```
+
 ### Install globally for Cursor
 
 ```bash
@@ -146,6 +155,15 @@ node shared/scripts/skillpack-install.mjs --targets=cursor-global
 ```
 
 This installs skills to `~/.cursor/skills/` where Cursor will discover them.
+
+### Install globally for Antigravity
+
+```bash
+node shared/scripts/skillpack-build.mjs --clean --targets=antigravity
+node shared/scripts/skillpack-install.mjs --targets=antigravity-global
+```
+
+This installs skills to `~/.gemini/antigravity/skills/` where Antigravity will discover them.
 
 ### Available options
 
@@ -166,7 +184,7 @@ Copy any skill folder from `skills/` into your project's instructions directory 
 
 ## Compatibility
 
-- **WordPress 6.9+** (PHP 7.2.24+)
+- **WordPress 7.0+** (PHP 7.4.0+)
 - Works with any AI assistant that supports project-level instructions
 
 ## Contributing
@@ -182,8 +200,14 @@ Quick commands:
 node shared/scripts/scaffold-skill.mjs <skill-name> "<description>"
 
 # Validate skills
-node eval/harness/run.mjs
+node shared/scripts/validate-skills.mjs
 ```
+
+This command validates skill metadata and the project-triage report. It does not execute the scenarios under `eval/scenarios/`; those currently require manual evaluation.
+
+## Maintainers
+
+Maintainers for this repo are [Brandon Payton (@brandonpayton)](https://github.com/brandonpayton), [Bero (@bgrgicak)](https://github.com/bgrgicak), [Jason Adams (@JasonTheAdams)](https://github.com/JasonTheAdams), [Jeffrey Paul (@jeffpaul)](https://github.com/jeffpaul), [Jonathan Bossenger (@jonathanbossenger)](https://github.com/jonathanbossenger), [Mikey Arce (@mikeyarce)](https://github.com/mikeyarce), and [Tammie Lister (@karmatosed)](https://github.com/karmatosed); all can be reached using the [@WordPress/agent-skills-maintainers](https://github.com/orgs/WordPress/teams/agent-skills-maintainers) team.
 
 ## Documentation
 
